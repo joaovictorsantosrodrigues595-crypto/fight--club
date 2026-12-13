@@ -19,5 +19,10 @@ insert2='''if(net.role==="host" && Date.now()-(net.lastHealthAt||0)>=100){net.la
 netSend({type:'input',keys:{l:keys.l,r:keys.r,b:keys.b},actions:[]})'''
 if needle2 not in html: raise SystemExit('Não encontrei o envio de comandos para sincronizar a vida.')
 if 'net.lastHealthAt||0' not in html: html=html.replace(needle2,insert2,1)
+needle3='new WebSocket(proto+"//"+location.host)'
+if needle3 in html:
+    html=html.replace(needle3,'new WebSocket("wss://fight-club-online-fqgw.onrender.com")',1)
+elif 'new WebSocket("wss://fight-club-online-fqgw.onrender.com")' not in html:
+    raise SystemExit('Não encontrei o endereço WebSocket para o APK local.')
 p.write_text(html,encoding='utf-8')
 print('Jogo integrado:',len(data),'bytes; sincronização de vida aplicada.')
